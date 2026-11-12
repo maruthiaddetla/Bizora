@@ -5,6 +5,7 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/listings", label: "Listings" },
   { href: "/admin/enquiries", label: "Enquiries" },
+  { href: "/admin/ai", label: "AI Hub" },
 ];
 
 type AdminNavProps = {

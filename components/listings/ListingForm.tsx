@@ -21,6 +21,7 @@ import { PrivateSellerContactFields } from "@/components/listings/PrivateSellerC
 import { ResponsiveSelect } from "@/components/ui/ResponsiveSelect";
 import { Button } from "@/components/ui/Button";
 import type { ListingFormDefaults } from "@/components/listings/ListingFormDefaults";
+import { MAX_BUSINESS_IMAGES } from "@/lib/business-images/constants";
 import { PHOTO_UPLOADS_PENDING } from "@/lib/business-images/messages";
 import type {
   BusinessImageView,
@@ -482,8 +483,9 @@ export function ListingForm({
         {mode === "create" || !defaults?.listingId ? (
           <div className="rounded-xl border border-dashed border-border bg-surface/60 px-4 py-6 text-sm text-muted">
             Save a draft first to unlock photo uploads. After saving, you&apos;ll
-            return to the edit page where you can add up to 8 photos and choose a
-            primary image before submitting for review.
+            return to the edit page where you can add up to{" "}
+            {MAX_BUSINESS_IMAGES} photos (1 cover + up to 4 additional) and choose
+            a primary image before submitting for review.
           </div>
         ) : (
           <>

@@ -67,6 +67,16 @@ export default async function AdminDashboardPage() {
                 Browse rejected listings
               </Link>
             </li>
+            <li>
+              <Link
+                href="/admin/ai"
+                className="font-medium text-primary hover:text-primary-hover"
+              >
+                Open AI Hub
+              </Link>
+              {" — "}
+              shared foundation for Discovery and Social Media
+            </li>
           </ul>
         </section>
       </div>

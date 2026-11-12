@@ -1,5 +1,8 @@
 export const BUSINESS_IMAGES_BUCKET = "business-images";
-export const MAX_BUSINESS_IMAGES = 8;
+/** New uploads / listings: 1 cover + up to 4 additional. Existing >5 listings still display. */
+export const MAX_BUSINESS_IMAGES = 5;
+export const MAX_BUSINESS_COVER_IMAGES = 1;
+export const MAX_BUSINESS_ADDITIONAL_IMAGES = 4;
 export const MAX_BUSINESS_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 /** Client-side resize before Storage upload (longest edge). */

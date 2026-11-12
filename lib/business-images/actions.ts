@@ -237,7 +237,7 @@ export async function registerBusinessImage(
       console.warn("[Bizora] image insert failed:", insertError?.message);
     }
     const message =
-      insertError?.message?.toLowerCase().includes("maximum of 8")
+      /maximum of \d+ images/i.test(insertError?.message ?? "")
         ? `You can upload up to ${MAX_BUSINESS_IMAGES} photos per listing.`
         : PHOTO_REGISTER_FAILED;
     return { ok: false, message };

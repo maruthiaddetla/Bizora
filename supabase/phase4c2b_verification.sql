@@ -67,9 +67,9 @@
 -- having count(*) filter (where is_primary) > 1;
 -- Expected: 0 rows (unique index + set_primary_business_image)
 
--- 13. Maximum 8 images enforced
--- Attempt 9th insert for one business
--- Expected: ERROR maximum of 8 images per business (or app message)
+-- 13. Maximum 5 images enforced (new uploads; existing >5 rows still display)
+-- Attempt 6th insert for one business
+-- Expected: ERROR maximum of 5 images per business (or app message)
 
 -- 14. Invalid file type rejected
 -- App/server: upload SVG/GIF/PDF
@@ -104,7 +104,7 @@
 -- [ ] 10 anon cannot access unpublished storage — NOT RUN IN AGENT
 -- [ ] 11 published still visible — NOT RUN IN AGENT
 -- [ ] 12 one primary — NOT RUN IN AGENT
--- [ ] 13 max 8 — NOT RUN IN AGENT
+-- [ ] 13 max 5 — NOT RUN IN AGENT
 -- [ ] 14 invalid type — NOT RUN IN AGENT
 -- [ ] 15 oversize — NOT RUN IN AGENT
 -- [ ] 16 submit zero images — NOT RUN IN AGENT

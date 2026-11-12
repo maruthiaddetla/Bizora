@@ -279,8 +279,9 @@ export function BusinessPhotosManager({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm text-muted">
-            Upload up to {MAX_BUSINESS_IMAGES} photos (JPEG, PNG, or WebP, max 5
-            MB each). One primary photo is required before you submit for review.
+            Upload up to {MAX_BUSINESS_IMAGES} photos — 1 cover + up to 4
+            additional (JPEG, PNG, or WebP, max 5 MB each). One primary photo is
+            required before you submit for review.
           </p>
           {uploadBusy && (
             <p className="mt-1 text-xs font-medium text-primary" role="status">

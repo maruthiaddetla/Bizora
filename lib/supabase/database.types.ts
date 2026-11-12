@@ -802,6 +802,204 @@ export type Database = {
           },
         ];
       };
+      ai_markets: {
+        Row: {
+          id: string;
+          slug: string;
+          city: string;
+          state: string;
+          country: string;
+          is_active: boolean;
+          discovery_enabled: boolean;
+          social_enabled: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          city: string;
+          state: string;
+          country?: string;
+          is_active?: boolean;
+          discovery_enabled?: boolean;
+          social_enabled?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          city?: string;
+          state?: string;
+          country?: string;
+          is_active?: boolean;
+          discovery_enabled?: boolean;
+          social_enabled?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_integrations: {
+        Row: {
+          id: string;
+          provider_key: string;
+          display_name: string;
+          is_enabled: boolean;
+          config: Json;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          provider_key: string;
+          display_name: string;
+          is_enabled?: boolean;
+          config?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          provider_key?: string;
+          display_name?: string;
+          is_enabled?: boolean;
+          config?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_activity_logs: {
+        Row: {
+          id: string;
+          module: "shared" | "discovery" | "social" | "cron" | "settings";
+          action: string;
+          actor_user_id: string | null;
+          entity_type: string | null;
+          entity_id: string | null;
+          status: "ok" | "error" | "denied" | "skipped";
+          message: string | null;
+          metadata: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          module: "shared" | "discovery" | "social" | "cron" | "settings";
+          action: string;
+          actor_user_id?: string | null;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          status?: "ok" | "error" | "denied" | "skipped";
+          message?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          module?: "shared" | "discovery" | "social" | "cron" | "settings";
+          action?: string;
+          actor_user_id?: string | null;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          status?: "ok" | "error" | "denied" | "skipped";
+          message?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_usage_events: {
+        Row: {
+          id: string;
+          module: "shared" | "discovery" | "social" | "cron" | "settings";
+          provider_key: string;
+          operation: string;
+          actor_user_id: string | null;
+          prompt_tokens: number | null;
+          completion_tokens: number | null;
+          total_tokens: number | null;
+          estimated_cost_usd: number | null;
+          reserved_cost_usd: number | null;
+          reservation_status: "reserved" | "final" | "released" | "expired";
+          expires_at: string | null;
+          finalized_at: string | null;
+          metadata: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          module: "shared" | "discovery" | "social" | "cron" | "settings";
+          provider_key: string;
+          operation: string;
+          actor_user_id?: string | null;
+          prompt_tokens?: number | null;
+          completion_tokens?: number | null;
+          total_tokens?: number | null;
+          estimated_cost_usd?: number | null;
+          reserved_cost_usd?: number | null;
+          reservation_status?: "reserved" | "final" | "released" | "expired";
+          expires_at?: string | null;
+          finalized_at?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          module?: "shared" | "discovery" | "social" | "cron" | "settings";
+          provider_key?: string;
+          operation?: string;
+          actor_user_id?: string | null;
+          prompt_tokens?: number | null;
+          completion_tokens?: number | null;
+          total_tokens?: number | null;
+          estimated_cost_usd?: number | null;
+          reserved_cost_usd?: number | null;
+          reservation_status?: "reserved" | "final" | "released" | "expired";
+          expires_at?: string | null;
+          finalized_at?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_job_runs: {
+        Row: {
+          id: string;
+          job_name: string;
+          status: "running" | "succeeded" | "failed" | "skipped";
+          attempt: number;
+          started_at: string;
+          heartbeat_at: string;
+          finished_at: string | null;
+          error_message: string | null;
+          metadata: Json;
+        };
+        Insert: {
+          id?: string;
+          job_name: string;
+          status: "running" | "succeeded" | "failed" | "skipped";
+          attempt?: number;
+          started_at?: string;
+          heartbeat_at?: string;
+          finished_at?: string | null;
+          error_message?: string | null;
+          metadata?: Json;
+        };
+        Update: {
+          id?: string;
+          job_name?: string;
+          status?: "running" | "succeeded" | "failed" | "skipped";
+          attempt?: number;
+          started_at?: string;
+          heartbeat_at?: string;
+          finished_at?: string | null;
+          error_message?: string | null;
+          metadata?: Json;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       public_seller_profiles: {
@@ -859,6 +1057,44 @@ export type Database = {
       approve_listing_edit_revision: {
         Args: { p_revision_id: string };
         Returns: Database["public"]["Tables"]["businesses"]["Row"];
+      };
+      ai_claim_budget_usage: {
+        Args: {
+          p_module: string;
+          p_provider_key: string;
+          p_operation: string;
+          p_actor_user_id: string | null;
+          p_estimated_cost_usd: number;
+          p_budget_usd: number;
+          p_metadata?: Json;
+          p_ttl_seconds?: number;
+        };
+        Returns: string;
+      };
+      ai_finalize_budget_usage: {
+        Args: {
+          p_usage_id: string;
+          p_provider_key: string;
+          p_estimated_cost_usd: number | null;
+          p_prompt_tokens?: number | null;
+          p_completion_tokens?: number | null;
+          p_total_tokens?: number | null;
+          p_metadata?: Json;
+        };
+        Returns: string;
+      };
+      ai_release_budget_usage: {
+        Args: {
+          p_usage_id: string;
+          p_metadata?: Json;
+        };
+        Returns: string;
+      };
+      ai_recover_stale_job_runs: {
+        Args: {
+          p_max_age_seconds?: number;
+        };
+        Returns: number;
       };
     };
     Enums: Record<string, never>;
