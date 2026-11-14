@@ -1000,6 +1000,276 @@ export type Database = {
         };
         Relationships: [];
       };
+      ai_discovery_sources: {
+        Row: {
+          source_key: string;
+          display_name: string;
+          availability: "available" | "unavailable" | "disabled" | "needs_config";
+          is_enabled: boolean;
+          config: Json;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          source_key: string;
+          display_name: string;
+          availability?: "available" | "unavailable" | "disabled" | "needs_config";
+          is_enabled?: boolean;
+          config?: Json;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          source_key?: string;
+          display_name?: string;
+          availability?: "available" | "unavailable" | "disabled" | "needs_config";
+          is_enabled?: boolean;
+          config?: Json;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_discovery_runs: {
+        Row: {
+          id: string;
+          market_id: string;
+          triggered_by: string | null;
+          trigger_type: "manual_search" | "manual_url" | "cron";
+          status: "queued" | "running" | "succeeded" | "failed" | "skipped";
+          source_keys: string[];
+          query: string | null;
+          candidates_found: number;
+          leads_created: number;
+          error_message: string | null;
+          metadata: Json;
+          started_at: string;
+          finished_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          market_id: string;
+          triggered_by?: string | null;
+          trigger_type: "manual_search" | "manual_url" | "cron";
+          status?: "queued" | "running" | "succeeded" | "failed" | "skipped";
+          source_keys?: string[];
+          query?: string | null;
+          candidates_found?: number;
+          leads_created?: number;
+          error_message?: string | null;
+          metadata?: Json;
+          started_at?: string;
+          finished_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          market_id?: string;
+          triggered_by?: string | null;
+          trigger_type?: "manual_search" | "manual_url" | "cron";
+          status?: "queued" | "running" | "succeeded" | "failed" | "skipped";
+          source_keys?: string[];
+          query?: string | null;
+          candidates_found?: number;
+          leads_created?: number;
+          error_message?: string | null;
+          metadata?: Json;
+          started_at?: string;
+          finished_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_discovery_leads: {
+        Row: {
+          id: string;
+          market_id: string;
+          run_id: string | null;
+          source_key: string;
+          source_url: string;
+          source_url_normalized: string;
+          source_platform: string;
+          discovered_at: string;
+          status:
+            | "pending_review"
+            | "approved_for_conversion"
+            | "rejected"
+            | "duplicate"
+            | "permission_required"
+            | "archived";
+          seller_permission: "unknown" | "granted" | "denied" | "not_applicable";
+          title: string | null;
+          business_name: string | null;
+          normalized_name: string | null;
+          locality_name: string | null;
+          city: string | null;
+          state: string | null;
+          category_guess: string | null;
+          asking_price: number | null;
+          annual_revenue: number | null;
+          annual_profit: number | null;
+          description: string | null;
+          extracted: Json;
+          field_provenance: Json;
+          confidence: number | null;
+          evidence: Json;
+          admin_notes: string | null;
+          manual_corrections: Json;
+          converted_business_id: string | null;
+          converted_at: string | null;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          market_id: string;
+          run_id?: string | null;
+          source_key: string;
+          source_url: string;
+          source_url_normalized: string;
+          source_platform: string;
+          discovered_at?: string;
+          status?:
+            | "pending_review"
+            | "approved_for_conversion"
+            | "rejected"
+            | "duplicate"
+            | "permission_required"
+            | "archived";
+          seller_permission?: "unknown" | "granted" | "denied" | "not_applicable";
+          title?: string | null;
+          business_name?: string | null;
+          normalized_name?: string | null;
+          locality_name?: string | null;
+          city?: string | null;
+          state?: string | null;
+          category_guess?: string | null;
+          asking_price?: number | null;
+          annual_revenue?: number | null;
+          annual_profit?: number | null;
+          description?: string | null;
+          extracted?: Json;
+          field_provenance?: Json;
+          confidence?: number | null;
+          evidence?: Json;
+          admin_notes?: string | null;
+          manual_corrections?: Json;
+          converted_business_id?: string | null;
+          converted_at?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          market_id?: string;
+          run_id?: string | null;
+          source_key?: string;
+          source_url?: string;
+          source_url_normalized?: string;
+          source_platform?: string;
+          discovered_at?: string;
+          status?:
+            | "pending_review"
+            | "approved_for_conversion"
+            | "rejected"
+            | "duplicate"
+            | "permission_required"
+            | "archived";
+          seller_permission?: "unknown" | "granted" | "denied" | "not_applicable";
+          title?: string | null;
+          business_name?: string | null;
+          normalized_name?: string | null;
+          locality_name?: string | null;
+          city?: string | null;
+          state?: string | null;
+          category_guess?: string | null;
+          asking_price?: number | null;
+          annual_revenue?: number | null;
+          annual_profit?: number | null;
+          description?: string | null;
+          extracted?: Json;
+          field_provenance?: Json;
+          confidence?: number | null;
+          evidence?: Json;
+          admin_notes?: string | null;
+          manual_corrections?: Json;
+          converted_business_id?: string | null;
+          converted_at?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_discovery_lead_contacts: {
+        Row: {
+          lead_id: string;
+          contact_name: string | null;
+          mobile_e164: string | null;
+          email: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          lead_id: string;
+          contact_name?: string | null;
+          mobile_e164?: string | null;
+          email?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          lead_id?: string;
+          contact_name?: string | null;
+          mobile_e164?: string | null;
+          email?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      ai_discovery_duplicate_matches: {
+        Row: {
+          id: string;
+          lead_id: string;
+          match_kind: "discovery_lead" | "business" | "commercial_space";
+          matched_lead_id: string | null;
+          matched_business_id: string | null;
+          score: number;
+          reasons: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          lead_id: string;
+          match_kind: "discovery_lead" | "business" | "commercial_space";
+          matched_lead_id?: string | null;
+          matched_business_id?: string | null;
+          score?: number;
+          reasons?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          lead_id?: string;
+          match_kind?: "discovery_lead" | "business" | "commercial_space";
+          matched_lead_id?: string | null;
+          matched_business_id?: string | null;
+          score?: number;
+          reasons?: Json;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       public_seller_profiles: {

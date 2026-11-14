@@ -8,3 +8,4 @@ export * from "@/lib/ai/markets";
 export * from "@/lib/ai/rate-limit";
 export * from "@/lib/ai/cron/lease";
 export * from "@/lib/ai/safeguards/listing-conversion";
+export * from "@/lib/ai/discovery";

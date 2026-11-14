@@ -19,7 +19,7 @@ export default async function AdminAiOverviewPage() {
   return (
     <AiHubShell
       title="Overview"
-      description="Shared foundation for AI Business Discovery and AI Social Media. Module workflows ship in later phases."
+      description="Shared AI Hub foundation with Phase 2 Business Discovery. Social Media remains later."
       currentPath="/admin/ai"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -59,7 +59,7 @@ export default async function AdminAiOverviewPage() {
               AI Business Discovery
             </Link>
             {" — "}
-            Priority 1. Sources, runs, and lead review arrive in Phase 2+.
+            Phase 2. Hyderabad discovery runs, manual URLs, lead review, draft conversion.
           </li>
           <li>
             <Link
