@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BadgeCheck, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronRight, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
 import { DetailSection } from "@/components/listing/DetailSection";
 import { FinancialMetrics } from "@/components/listing/FinancialMetrics";
@@ -159,12 +159,6 @@ export default async function OwnerListingPreviewPage({
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
                     <Sparkles className="h-3 w-3" aria-hidden />
                     Premium
-                  </span>
-                )}
-                {business.isVerified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-accent-light px-2.5 py-1 text-xs font-semibold text-accent">
-                    <BadgeCheck className="h-3 w-3" aria-hidden />
-                    Verified
                   </span>
                 )}
                 {business.category && (
