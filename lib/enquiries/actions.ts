@@ -44,11 +44,21 @@ function mapDbError(message: string | undefined): string {
 export async function createEnquiry(
   businessId: string,
   message: string,
+  options?: { dueDiligenceAcknowledged?: boolean },
 ): Promise<EnquiryActionResult> {
   const { user } = await requireUser(`/listings/${businessId}`);
 
   if (!isUuid(businessId)) {
     return { ok: false, message: "Invalid listing." };
+  }
+
+  if (!options?.dueDiligenceAcknowledged) {
+    return {
+      ok: false,
+      message:
+        "Please confirm that you will conduct your own due diligence before sending an enquiry.",
+      fieldError: "Acknowledgement is required to send an enquiry.",
+    };
   }
 
   const trimmed = message.trim();
@@ -284,7 +294,17 @@ export async function createEnquiryFormAction(
 ): Promise<EnquiryFormActionState> {
   const businessId = String(formData.get("businessId") ?? "");
   const message = String(formData.get("message") ?? "");
-  const result = await createEnquiry(businessId, message);
+  const acknowledgedRaw = String(
+    formData.get("dueDiligenceAcknowledged") ?? "",
+  ).toLowerCase();
+  const dueDiligenceAcknowledged =
+    acknowledgedRaw === "on" ||
+    acknowledgedRaw === "true" ||
+    acknowledgedRaw === "1" ||
+    acknowledgedRaw === "yes";
+  const result = await createEnquiry(businessId, message, {
+    dueDiligenceAcknowledged,
+  });
   if (!result.ok) {
     return {
       ok: false,

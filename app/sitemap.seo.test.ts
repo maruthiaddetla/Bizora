@@ -12,6 +12,7 @@ describe("sitemap and robots SEO host", () => {
     expect(source).toContain("/listings");
     expect(source).toContain("/resources");
     expect(source).toContain("/sell");
+    expect(source).toContain("/disclaimer");
   });
 
   it("advertises the sitemap via getSiteUrl in robots.ts", () => {
