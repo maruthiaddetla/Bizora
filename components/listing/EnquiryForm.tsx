@@ -60,6 +60,8 @@ export function EnquiryForm({
     initialState,
   );
   const [message, setMessage] = useState("");
+  const [dueDiligenceAcknowledged, setDueDiligenceAcknowledged] =
+    useState(false);
 
   if (mode === "sign-in") {
     return (
@@ -162,18 +164,57 @@ export function EnquiryForm({
           className={`${inputClass} resize-none`}
           aria-invalid={Boolean(state.fieldError)}
         />
-        {state.fieldError && (
+        {state.fieldError && !state.fieldError.toLowerCase().includes("acknowledgement") && (
           <p className="mt-1 text-sm text-red-700">{state.fieldError}</p>
         )}
       </label>
 
-      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+      <label className="flex gap-3 rounded-xl border border-border bg-surface/60 px-3 py-3 text-sm leading-relaxed text-muted">
+        <input
+          type="checkbox"
+          name="dueDiligenceAcknowledged"
+          checked={dueDiligenceAcknowledged}
+          onChange={(event) => setDueDiligenceAcknowledged(event.target.checked)}
+          required
+          className="mt-1 h-4 w-4 shrink-0 rounded border-border text-primary focus:ring-primary/20"
+        />
+        <span>
+          I understand that listing information is supplied by the owner or
+          advertiser and may not have been independently verified by Bizora. I
+          will conduct my own due diligence before making any purchase or
+          payment. See the{" "}
+          <Link
+            href="/disclaimer"
+            className="font-medium text-primary hover:text-primary-hover"
+            target="_blank"
+            rel="noreferrer"
+          >
+            full disclaimer
+          </Link>
+          . This acknowledgement does not waive any statutory rights that may
+          apply to you.
+        </span>
+      </label>
+      {state.fieldError &&
+        state.fieldError.toLowerCase().includes("acknowledgement") && (
+          <p className="text-sm text-red-700" role="alert">
+            {state.fieldError}
+          </p>
+        )}
+
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full"
+        disabled={pending || !dueDiligenceAcknowledged}
+      >
         {pending ? "Sending…" : "Send Enquiry"}
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Button>
 
       <p className="text-center text-xs text-muted">
-        By submitting, you agree to our confidentiality terms.
+        Browsing listings does not require acknowledgement. Sending an enquiry
+        does. By submitting, you also agree to our confidentiality terms.
       </p>
     </form>
   );

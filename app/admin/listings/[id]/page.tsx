@@ -105,8 +105,11 @@ export default async function AdminListingReviewPage({ params }: PageProps) {
                   </span>
                 )}
                 {listing.isVerified && (
-                  <span className="rounded-full bg-accent-light px-2.5 py-0.5 text-xs font-semibold text-accent">
-                    Verified
+                  <span
+                    className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-muted"
+                    title="Legacy internal flag only. Not proof of seller identity, ownership, financials, or documents."
+                  >
+                    Legacy flag: is_verified
                   </span>
                 )}
               </div>

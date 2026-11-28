@@ -1,4 +1,4 @@
-import { BadgeCheck, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommercialSpaceMetrics } from "@/components/listing/CommercialSpaceMetrics";
@@ -9,6 +9,7 @@ import {
   StickyEnquiryCard,
   type ContactSellerMode,
 } from "@/components/listing/EnquiryForm";
+import { BuyerDueDiligenceNotice } from "@/components/listing/BuyerDueDiligenceNotice";
 import { FinancialMetrics } from "@/components/listing/FinancialMetrics";
 import { ImageGallery } from "@/components/listing/ImageGallery";
 import { ListingActions } from "@/components/listing/ListingActions";
@@ -195,12 +196,6 @@ export default async function ListingDetailPage({ params }: PageProps) {
                     Premium
                   </span>
                 )}
-                {business.isVerified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-accent-light px-2.5 py-1 text-xs font-semibold text-accent">
-                    <BadgeCheck className="h-3 w-3" aria-hidden />
-                    Verified
-                  </span>
-                )}
                 {business.category && (
                   <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs font-medium text-primary">
                     {business.category}
@@ -256,6 +251,10 @@ export default async function ListingDetailPage({ params }: PageProps) {
                   employees={business.employees}
                 />
               )}
+
+              <BuyerDueDiligenceNotice
+                variant={isCommercial ? "commercial_space" : "business"}
+              />
 
               {business.description && (
                 <DetailSection
