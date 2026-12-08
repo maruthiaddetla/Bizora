@@ -94,13 +94,13 @@ export function ListingCard({
         </Link>
         <div className="min-w-0 flex-1 p-3 sm:p-4">
           <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <h3 className="truncate text-sm font-bold text-navy sm:text-base">
+            <div className="min-w-0 flex-1">
+              <h3 className="line-clamp-2 text-sm font-bold leading-snug text-navy sm:text-base">
                 <Link href={detailsHref}>{listing.title}</Link>
               </h3>
-              <p className="mt-1 flex items-center gap-1 text-xs text-muted">
-                <MapPin className="h-3 w-3 shrink-0" aria-hidden />
-                <span className="truncate">{listing.location}</span>
+              <p className="mt-1 flex items-start gap-1 text-xs text-muted">
+                <MapPin className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
+                <span className="line-clamp-2 min-w-0">{listing.location}</span>
               </p>
             </div>
             <Link
@@ -134,15 +134,15 @@ export function ListingCard({
               ))}
             </div>
           )}
-          <div className="mt-2 flex items-center justify-between gap-3">
-            <p className="truncate text-xs font-semibold text-primary">
+          <div className="mt-3 flex items-start justify-between gap-x-5 gap-y-2">
+            <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
               {listing.category}
             </p>
             <Link
               href={detailsHref}
               className="shrink-0 text-xs font-semibold text-primary underline underline-offset-[3px] hover:text-primary-hover focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              View more details →
+              View Details →
             </Link>
           </div>
         </div>
@@ -183,21 +183,19 @@ export function ListingCard({
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="line-clamp-2 text-base font-bold leading-snug text-navy">
-              <Link href={detailsHref}>{listing.title}</Link>
-            </h3>
-            <p className="mt-1.5 flex items-center gap-1 text-sm text-muted">
-              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span className="truncate">{listing.location}</span>
-            </p>
-          </div>
+          <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-navy line-clamp-2">
+            <Link href={detailsHref}>{listing.title}</Link>
+          </h3>
           {priceLabel && (
-            <p className="shrink-0 text-base font-bold text-primary">
+            <p className="shrink-0 text-lg font-bold leading-snug text-primary">
               {priceLabel}
             </p>
           )}
         </div>
+        <p className="mt-1.5 flex items-start gap-1 text-sm text-muted">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span className="line-clamp-2 min-w-0">{listing.location}</span>
+        </p>
 
         {stats.length > 0 && (
           <div
@@ -220,15 +218,15 @@ export function ListingCard({
           </div>
         )}
 
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-          <p className="min-w-0 truncate text-xs font-semibold text-primary">
+        <div className="mt-auto flex items-start justify-between gap-x-5 gap-y-2 pt-5">
+          <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
             {listing.category}
           </p>
           <Link
             href={detailsHref}
             className="shrink-0 text-sm font-semibold text-primary underline underline-offset-[3px] hover:text-primary-hover focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            View more details →
+            View Details →
           </Link>
         </div>
       </div>
