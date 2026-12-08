@@ -203,8 +203,10 @@ export function ListingCard({
       </div>
 
       {/*
-        Content flows top-to-bottom (no mt-auto). Category + CTA sit directly
-        after stats or location so cards without metrics do not grow a tall gap.
+        Card body fills remaining height (h-full + flex-1). Title/price/location
+        stay at the top; optional stats follow when present. Category + View
+        Details use mt-auto so footers align across a grid row even when some
+        cards omit metrics — without inventing dash placeholders.
       */}
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
@@ -218,7 +220,7 @@ export function ListingCard({
           ) : null}
         </div>
 
-        <p className="mt-1.5 flex items-start gap-1 text-sm text-muted">
+        <p className="mt-1.5 flex min-h-[2.5rem] items-start gap-1 text-sm text-muted">
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           <span className="line-clamp-2 min-w-0">{listing.location}</span>
         </p>
@@ -238,11 +240,7 @@ export function ListingCard({
           </div>
         ) : null}
 
-        <div
-          className={`flex items-start justify-between gap-x-5 gap-y-2 ${
-            stats.length > 0 ? "mt-3 pt-1" : "mt-3"
-          }`}
-        >
+        <div className="mt-auto flex items-start justify-between gap-x-5 gap-y-2 pt-3">
           {category ? (
             <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
               {category}

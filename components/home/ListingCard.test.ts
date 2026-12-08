@@ -24,6 +24,36 @@ describe("ListingCard refinements", () => {
     expect(stats).toEqual([]);
   });
 
+  it("includes a single present business metric", () => {
+    const stats = buildListingCardStats(
+      {
+        ...baseListing,
+        annualRevenue: "₹10L",
+        annualProfit: undefined,
+        employees: undefined,
+      },
+      false,
+    );
+    expect(stats).toEqual([{ label: "Annual Revenue", value: "₹10L" }]);
+  });
+
+  it("includes all three present business metrics", () => {
+    const stats = buildListingCardStats(
+      {
+        ...baseListing,
+        annualRevenue: "₹10L",
+        annualProfit: "₹2L",
+        employees: 12,
+      },
+      false,
+    );
+    expect(stats).toEqual([
+      { label: "Annual Revenue", value: "₹10L" },
+      { label: "Annual Profit", value: "₹2L" },
+      { label: "Employees", value: "12" },
+    ]);
+  });
+
   it("includes only present business metrics", () => {
     const stats = buildListingCardStats(
       {
@@ -55,7 +85,7 @@ describe("ListingCard refinements", () => {
     expect(stats[0]?.value).toContain("2,500");
   });
 
-  it("keeps two-line title clamp, natural footer flow, and View Details CTA", () => {
+  it("keeps title/image consistency, bottom-aligned footer, and View Details CTA", () => {
     const source = readFileSync(
       resolve(process.cwd(), "components/home/ListingCard.tsx"),
       "utf8",
@@ -63,11 +93,15 @@ describe("ListingCard refinements", () => {
 
     expect(source).toContain("line-clamp-2");
     expect(source).toContain("min-h-[2.75rem]");
+    expect(source).toContain("min-h-[2.5rem]");
     expect(source).toContain("View Details →");
     expect(source).toContain('aria-label="Save listing"');
     expect(source).toContain("aspect-[4/3]");
-    // Footer should follow content, not stretch away when stats are missing.
-    expect(source).not.toMatch(/mt-auto[\s\S]{0,80}View Details/);
+    expect(source).toContain("h-full");
+    // Default-card footer pins to the bottom so grid rows stay even.
+    expect(source).toContain(
+      "mt-auto flex items-start justify-between gap-x-5 gap-y-2 pt-3",
+    );
     expect(source).not.toContain('?? "—"');
     expect(source).not.toContain(': "—"');
   });
