@@ -17,43 +17,61 @@ type CardStat = {
   value: string;
 };
 
-function buildStats(listing: Listing, isCommercial: boolean): CardStat[] {
-  const stats: CardStat[] = isCommercial
-    ? [
-        {
-          label: "Area",
-          value: listing.areaSqft
-            ? `${listing.areaSqft.toLocaleString("en-IN")} sq.ft`
-            : "—",
-        },
-        {
-          label: "Type",
-          value: listing.spaceTypeLabel ?? "—",
-        },
-        {
-          label: "Floor",
-          value: listing.floor ?? "—",
-        },
-      ]
-    : [
-        {
-          label: "Annual Revenue",
-          value: listing.annualRevenue ?? "—",
-        },
-        {
-          label: "Annual Profit",
-          value: listing.annualProfit ?? "—",
-        },
-        {
-          label: "Employees",
-          value:
-            listing.employees != null
-              ? listing.employees.toLocaleString("en-IN")
-              : "—",
-        },
-      ];
+/** Only include metrics that have real values — never dashes or placeholders. */
+export function buildListingCardStats(
+  listing: Listing,
+  isCommercial: boolean,
+): CardStat[] {
+  const stats: CardStat[] = [];
 
-  return stats.filter((stat) => stat.value !== "—");
+  if (isCommercial) {
+    if (listing.areaSqft != null && listing.areaSqft > 0) {
+      stats.push({
+        label: "Area",
+        value: `${listing.areaSqft.toLocaleString("en-IN")} sq.ft`,
+      });
+    }
+    if (listing.spaceTypeLabel?.trim()) {
+      stats.push({
+        label: "Type",
+        value: listing.spaceTypeLabel.trim(),
+      });
+    }
+    if (listing.floor?.trim()) {
+      stats.push({
+        label: "Floor",
+        value: listing.floor.trim(),
+      });
+    }
+    return stats;
+  }
+
+  if (listing.annualRevenue?.trim()) {
+    stats.push({
+      label: "Annual Revenue",
+      value: listing.annualRevenue.trim(),
+    });
+  }
+  if (listing.annualProfit?.trim()) {
+    stats.push({
+      label: "Annual Profit",
+      value: listing.annualProfit.trim(),
+    });
+  }
+  if (listing.employees != null) {
+    stats.push({
+      label: "Employees",
+      value: listing.employees.toLocaleString("en-IN"),
+    });
+  }
+
+  return stats;
+}
+
+function statsGridClass(count: number): string {
+  if (count === 1) return "grid-cols-1";
+  if (count === 2) return "grid-cols-2";
+  return "grid-cols-3";
 }
 
 export function ListingCard({
@@ -69,7 +87,8 @@ export function ListingCard({
     ? listing.monthlyRent ?? listing.price
     : listing.price;
 
-  const stats = buildStats(listing, isCommercial);
+  const stats = buildListingCardStats(listing, isCommercial);
+  const category = listing.category?.trim() || "";
 
   if (isHorizontal) {
     return (
@@ -95,7 +114,7 @@ export function ListingCard({
         <div className="min-w-0 flex-1 p-3 sm:p-4">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <h3 className="line-clamp-2 text-sm font-bold leading-snug text-navy sm:text-base">
+              <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-snug text-navy sm:min-h-[2.75rem] sm:text-base">
                 <Link href={detailsHref}>{listing.title}</Link>
               </h3>
               <p className="mt-1 flex items-start gap-1 text-xs text-muted">
@@ -106,24 +125,18 @@ export function ListingCard({
             <Link
               href={detailsHref}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-muted hover:text-primary"
-              aria-label="View listing"
+              aria-label="Save listing"
             >
               <Heart className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          {priceLabel && (
-            <p className="mt-2 text-base font-bold text-primary">{priceLabel}</p>
-          )}
-          {stats.length > 0 && (
-            <div
-              className={`mt-2 grid gap-2 ${
-                stats.length === 1
-                  ? "grid-cols-1"
-                  : stats.length === 2
-                    ? "grid-cols-2"
-                    : "grid-cols-3"
-              }`}
-            >
+          {priceLabel ? (
+            <p className="mt-2 text-base font-bold tabular-nums text-primary">
+              {priceLabel}
+            </p>
+          ) : null}
+          {stats.length > 0 ? (
+            <div className={`mt-2 grid gap-2 ${statsGridClass(stats.length)}`}>
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <p className="truncate text-[10px] text-muted">{stat.label}</p>
@@ -133,11 +146,19 @@ export function ListingCard({
                 </div>
               ))}
             </div>
-          )}
-          <div className="mt-3 flex items-start justify-between gap-x-5 gap-y-2">
-            <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
-              {listing.category}
-            </p>
+          ) : null}
+          <div
+            className={`flex items-start justify-between gap-x-5 gap-y-2 ${
+              stats.length > 0 ? "mt-3" : "mt-2"
+            }`}
+          >
+            {category ? (
+              <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
+                {category}
+              </p>
+            ) : (
+              <span className="min-w-0 flex-1" aria-hidden />
+            )}
             <Link
               href={detailsHref}
               className="shrink-0 text-xs font-semibold text-primary underline underline-offset-[3px] hover:text-primary-hover focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -181,31 +202,30 @@ export function ListingCard({
         </Link>
       </div>
 
+      {/*
+        Content flows top-to-bottom (no mt-auto). Category + CTA sit directly
+        after stats or location so cards without metrics do not grow a tall gap.
+      */}
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-navy line-clamp-2">
+          <h3 className="min-h-[2.75rem] min-w-0 flex-1 text-base font-bold leading-snug text-navy line-clamp-2">
             <Link href={detailsHref}>{listing.title}</Link>
           </h3>
-          {priceLabel && (
-            <p className="shrink-0 text-lg font-bold leading-snug text-primary">
+          {priceLabel ? (
+            <p className="shrink-0 pt-0.5 text-right text-lg font-bold leading-snug tabular-nums text-primary">
               {priceLabel}
             </p>
-          )}
+          ) : null}
         </div>
+
         <p className="mt-1.5 flex items-start gap-1 text-sm text-muted">
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           <span className="line-clamp-2 min-w-0">{listing.location}</span>
         </p>
 
-        {stats.length > 0 && (
+        {stats.length > 0 ? (
           <div
-            className={`mt-4 grid gap-2 border-t border-border pt-3 ${
-              stats.length === 1
-                ? "grid-cols-1"
-                : stats.length === 2
-                  ? "grid-cols-2"
-                  : "grid-cols-3"
-            }`}
+            className={`mt-3 grid gap-2 border-t border-border pt-3 ${statsGridClass(stats.length)}`}
           >
             {stats.map((stat) => (
               <div key={stat.label}>
@@ -216,12 +236,20 @@ export function ListingCard({
               </div>
             ))}
           </div>
-        )}
+        ) : null}
 
-        <div className="mt-auto flex items-start justify-between gap-x-5 gap-y-2 pt-5">
-          <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
-            {listing.category}
-          </p>
+        <div
+          className={`flex items-start justify-between gap-x-5 gap-y-2 ${
+            stats.length > 0 ? "mt-3 pt-1" : "mt-3"
+          }`}
+        >
+          {category ? (
+            <p className="min-w-0 flex-1 text-xs font-semibold leading-snug text-primary line-clamp-2 break-words">
+              {category}
+            </p>
+          ) : (
+            <span className="min-w-0 flex-1" aria-hidden />
+          )}
           <Link
             href={detailsHref}
             className="shrink-0 text-sm font-semibold text-primary underline underline-offset-[3px] hover:text-primary-hover focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
