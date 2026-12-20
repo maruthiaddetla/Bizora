@@ -62,6 +62,7 @@ export function SellerCtaSection({ isAuthenticated }: SellerCtaSectionProps) {
                 href={commercialHref}
                 size="sm"
                 className="mt-4 bg-cta hover:bg-cta-hover"
+                style={{ color: "#0a2342" }}
               >
                 List Your Space
               </Button>
