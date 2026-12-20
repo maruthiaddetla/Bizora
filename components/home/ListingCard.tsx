@@ -131,7 +131,7 @@ export function ListingCard({
             </Link>
           </div>
           {priceLabel ? (
-            <p className="mt-2 text-base font-bold tabular-nums text-primary">
+            <p className="mt-2 text-base font-bold tabular-nums text-cta">
               {priceLabel}
             </p>
           ) : null}
@@ -214,7 +214,7 @@ export function ListingCard({
             <Link href={detailsHref}>{listing.title}</Link>
           </h3>
           {priceLabel ? (
-            <p className="shrink-0 pt-0.5 text-right text-lg font-bold leading-snug tabular-nums text-primary">
+            <p className="shrink-0 pt-0.5 text-right text-lg font-bold leading-snug tabular-nums text-cta">
               {priceLabel}
             </p>
           ) : null}
