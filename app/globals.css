@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0b1f3a;
-  --muted: #64748b;
+  --background: #f4f7fa;
+  --foreground: #0a2342;
+  --muted: #5b6b7f;
   --border: #e6ebf2;
-  --surface: #f7f9fc;
+  --surface: #f4f7fa;
   --surface-elevated: #ffffff;
-  --primary: #0f9f6e;
-  --primary-hover: #0b855c;
-  --primary-light: #ecfdf5;
-  --accent: #0f9f6e;
-  --accent-hover: #0b855c;
-  --accent-light: #ecfdf5;
-  --cta: #f97316;
+  --primary: #007a85;
+  --primary-bright: #0098a0;
+  --primary-hover: #006e7d;
+  --primary-light: #e0f2f3;
+  --accent: #007a85;
+  --accent-hover: #006e7d;
+  --accent-light: #e0f2f3;
+  --cta: #f87c1c;
   --cta-hover: #ea580c;
-  --navy: #0b1f3a;
-  --hero-from: #0b1f3a;
-  --hero-to: #12304f;
+  --navy: #0a2342;
+  --on-navy-muted: #c7d6e6;
+  --hero-from: #0a2342;
+  --hero-to: #123a5e;
 }
 
 @theme inline {
@@ -28,6 +30,7 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-primary: var(--primary);
+  --color-primary-bright: var(--primary-bright);
   --color-primary-hover: var(--primary-hover);
   --color-primary-light: var(--primary-light);
   --color-accent: var(--accent);
@@ -36,6 +39,7 @@
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
   --color-navy: var(--navy);
+  --color-on-navy-muted: var(--on-navy-muted);
   --color-hero-from: var(--hero-from);
   --color-hero-to: var(--hero-to);
   --font-sans: var(--font-geist-sans);

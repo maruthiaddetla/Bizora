@@ -58,7 +58,7 @@ export function FinancialMetrics(props: FinancialMetricsProps) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             {props.price && (
-              <p className="text-2xl font-bold tracking-tight text-accent sm:text-3xl">
+              <p className="text-2xl font-bold tracking-tight text-cta sm:text-3xl">
                 {props.price}
               </p>
             )}

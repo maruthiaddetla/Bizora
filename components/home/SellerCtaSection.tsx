@@ -27,20 +27,20 @@ export function SellerCtaSection({ isAuthenticated }: SellerCtaSectionProps) {
             >
               List with Bizora
             </h2>
-            <p className="mt-2 text-sm text-slate-300 sm:text-base">
+            <p className="mt-2 text-sm text-on-navy-muted sm:text-base">
               Have a business or commercial space to list?
             </p>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
             <article className="rounded-xl border border-white/10 bg-white/5 px-5 py-5 text-center sm:text-left">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary/20 text-primary sm:mx-0">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary-bright/20 text-primary-bright sm:mx-0">
                 <Store className="h-5 w-5" aria-hidden />
               </div>
               <h3 className="mt-3 text-base font-semibold text-white">
                 Sell Your Business
               </h3>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-on-navy-muted">
                 Reach buyers looking for businesses.
               </p>
               <Button href={businessHref} size="sm" className="mt-4 bg-primary">
@@ -55,13 +55,14 @@ export function SellerCtaSection({ isAuthenticated }: SellerCtaSectionProps) {
               <h3 className="mt-3 text-base font-semibold text-white">
                 List a Commercial Space
               </h3>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-on-navy-muted">
                 Find tenants for your shop, office, restaurant or warehouse.
               </p>
               <Button
                 href={commercialHref}
                 size="sm"
-                className="mt-4 bg-cta hover:bg-cta-hover"
+                className="mt-4"
+                style={{ backgroundColor: "#f87c1c", color: "#0a2342" }}
               >
                 List Your Space
               </Button>
