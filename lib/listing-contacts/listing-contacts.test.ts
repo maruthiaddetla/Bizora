@@ -183,9 +183,9 @@ describe("private contact isolation from public surfaces", () => {
     expect(revision).toContain("cloneListingContact");
   });
 
-  it("adds owner consent columns in migration 022", () => {
+  it("adds owner consent columns in migration 025", () => {
     const migration = readFileSync(
-      resolve(process.cwd(), "supabase/migrations/022_listing_owner_consent.sql"),
+      resolve(process.cwd(), "supabase/migrations/025_listing_owner_consent.sql"),
       "utf8",
     );
     expect(migration).toContain("owner_consent_at");
