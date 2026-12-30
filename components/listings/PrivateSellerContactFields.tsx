@@ -128,6 +128,19 @@ export function PrivateSellerContactFields({
               placeholder="Optional"
               aria-invalid={Boolean(fieldErrors.contactEmail)}
             />
+            <p className="mt-1 text-xs text-muted">
+              Buyer enquiry emails go to this address when it is different from
+              the listing creator&apos;s login email.
+            </p>
+            {!values.contactEmail.trim() && (
+              <p
+                role="status"
+                className="mt-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm text-amber-950"
+              >
+                Without a private contact email, buyer enquiries will only come
+                to the account that created this listing.
+              </p>
+            )}
             <FieldError message={fieldErrors.contactEmail} />
           </div>
         </div>
@@ -173,7 +186,8 @@ export function PrivateSellerContactFields({
             className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary"
           />
           <span>
-            I confirm this contact is authorised to be shared with suitable
+            I confirm this contact has given permission to list on Bizora, to
+            receive buyer enquiries from Bizora, and to be shared with suitable
             prospective buyers after Bizora qualifies the enquiry.
             {!values.sharingAuthorised && (
               <span className="mt-1 block text-amber-800">

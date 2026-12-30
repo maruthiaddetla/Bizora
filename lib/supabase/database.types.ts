@@ -476,6 +476,8 @@ export type Database = {
           email: string | null;
           contact_type: ListingContactType | null;
           sharing_authorised: boolean;
+          owner_consent_at: string | null;
+          owner_consent_by: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -486,6 +488,8 @@ export type Database = {
           email?: string | null;
           contact_type?: ListingContactType | null;
           sharing_authorised?: boolean;
+          owner_consent_at?: string | null;
+          owner_consent_by?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -496,6 +500,8 @@ export type Database = {
           email?: string | null;
           contact_type?: ListingContactType | null;
           sharing_authorised?: boolean;
+          owner_consent_at?: string | null;
+          owner_consent_by?: string | null;
           created_at?: string;
           updated_at?: string;
         };

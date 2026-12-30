@@ -57,6 +57,7 @@ export type AdminEnquiryDetail = {
   sellerContact: {
     contactName: string | null;
     mobileDisplay: string | null;
+    mobileE164: string | null;
     email: string | null;
     contactType: ListingContactType | null;
     contactTypeLabel: string | null;
@@ -244,6 +245,7 @@ export async function fetchAdminEnquiryDetail(
         mobileDisplay: contact?.mobile_e164
           ? formatListingContactPhone(contact.mobile_e164)
           : null,
+        mobileE164: contact?.mobile_e164 ?? null,
         email: contact?.email ?? null,
         contactType: contact?.contact_type ?? null,
         contactTypeLabel: contactTypeLabel(contact?.contact_type ?? null),

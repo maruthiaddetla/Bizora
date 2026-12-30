@@ -12,6 +12,8 @@ import { resetResendClientForTests } from "@/lib/email/resend";
 const ENQUIRY_ID = "11111111-1111-4111-8111-111111111111";
 const NOTIFICATION_ID = "22222222-2222-4222-8222-222222222222";
 const SELLER_ID = "33333333-3333-4333-8333-333333333333";
+const BUYER_ID = "55555555-5555-4555-8555-555555555555";
+const BUSINESS_ID = "66666666-6666-4666-8666-666666666666";
 const DELIVERY_ID = "44444444-4444-4444-8444-444444444444";
 
 const sendTransactionalEmail = vi.fn();
@@ -19,6 +21,8 @@ const getUserById = vi.fn();
 
 let deliveryInsertCount = 0;
 let deliveryRowStatus: string | null = null;
+let contactEmail: string | null = null;
+let creatorEmailEnabled = true;
 
 function buildAdminMock() {
   return {
@@ -31,9 +35,11 @@ function buildAdminMock() {
                 data: {
                   id: ENQUIRY_ID,
                   seller_id: SELLER_ID,
+                  buyer_id: BUYER_ID,
+                  business_id: BUSINESS_ID,
                   message: "I am interested in this listing.",
                   business: { title: "Corner Cafe" },
-                  buyer: { full_name: "Priya Sharma" },
+                  buyer: { full_name: "Priya Sharma", phone: "+919811122233" },
                 },
                 error: null,
               })),
@@ -61,12 +67,25 @@ function buildAdminMock() {
         };
       }
 
+      if (table === "listing_seller_contacts") {
+        return {
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              maybeSingle: vi.fn(async () => ({
+                data: contactEmail ? { email: contactEmail } : { email: null },
+                error: null,
+              })),
+            })),
+          })),
+        };
+      }
+
       if (table === "notification_preferences") {
         return {
           select: vi.fn(() => ({
             eq: vi.fn(() => ({
               maybeSingle: vi.fn(async () => ({
-                data: { email_enabled: true },
+                data: { email_enabled: creatorEmailEnabled },
                 error: null,
               })),
             })),
@@ -146,13 +165,17 @@ describe("enquiry seller email delivery", () => {
   beforeEach(() => {
     deliveryInsertCount = 0;
     deliveryRowStatus = null;
+    contactEmail = null;
+    creatorEmailEnabled = true;
     sendTransactionalEmail.mockReset();
     getUserById.mockReset();
     process.env.NEXT_PUBLIC_SITE_URL = "https://www.bizoraindia.com";
     process.env.RESEND_API_KEY = "re_test_key";
-    getUserById.mockResolvedValue({
-      data: { user: { email: "seller@example.com" } },
-      error: null,
+    getUserById.mockImplementation(async (userId: string) => {
+      if (userId === BUYER_ID) {
+        return { data: { user: { email: "priya@example.com" } }, error: null };
+      }
+      return { data: { user: { email: "seller@example.com" } }, error: null };
     });
     sendTransactionalEmail.mockResolvedValue({
       ok: true,
@@ -176,7 +199,7 @@ describe("enquiry seller email delivery", () => {
     vi.clearAllMocks();
   });
 
-  it("sends seller email successfully", async () => {
+  it("Case B: sends seller email to the creator when private contact email is empty", async () => {
     const result = await deliverSellerEnquiryEmail(ENQUIRY_ID);
 
     expect(result).toEqual({ attempted: true, status: "SENT" });
@@ -184,15 +207,46 @@ describe("enquiry seller email delivery", () => {
     expect(sendTransactionalEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "seller@example.com",
+        cc: null,
         subject: "New enquiry for your Bizora listing",
       }),
     );
   });
 
-  it("skips email when seller auth email is missing", async () => {
-    getUserById.mockResolvedValue({
-      data: { user: { email: null } },
-      error: null,
+  it("Case A: sends to the private contact email and CCs the creator", async () => {
+    contactEmail = "Owner@Example.com";
+
+    const result = await deliverSellerEnquiryEmail(ENQUIRY_ID);
+
+    expect(result).toEqual({ attempted: true, status: "SENT" });
+    expect(sendTransactionalEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: "owner@example.com",
+        cc: "seller@example.com",
+      }),
+    );
+  });
+
+  it("Case C: matching private contact email sends once with no CC", async () => {
+    contactEmail = " Seller@Example.com ";
+
+    const result = await deliverSellerEnquiryEmail(ENQUIRY_ID);
+
+    expect(result).toEqual({ attempted: true, status: "SENT" });
+    expect(sendTransactionalEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: "seller@example.com",
+        cc: null,
+      }),
+    );
+  });
+
+  it("skips email when seller auth email is missing and no private contact email exists", async () => {
+    getUserById.mockImplementation(async (userId: string) => {
+      if (userId === BUYER_ID) {
+        return { data: { user: { email: "priya@example.com" } }, error: null };
+      }
+      return { data: { user: { email: null } }, error: null };
     });
 
     const result = await deliverSellerEnquiryEmail(ENQUIRY_ID);
@@ -232,14 +286,18 @@ describe("enquiry seller email delivery", () => {
     expect(sendTransactionalEmail).toHaveBeenCalledTimes(1);
   });
 
-  it("does not load buyer phone for seller email context", () => {
+  it("loads buyer phone only in the server-side enquiry email context", () => {
     const source = readFileSync(
       resolve(process.cwd(), "lib/notifications/enquiry-email-delivery.ts"),
       "utf8",
     );
-    expect(source).toContain("full_name");
-    expect(source).not.toContain("buyer.phone");
-    expect(source).not.toMatch(/profiles!enquiries_buyer_id_fkey \( full_name, phone \)/);
+    expect(source).toContain("full_name, phone");
+    expect(source).toContain("listing_seller_contacts");
+    const listingPage = readFileSync(
+      resolve(process.cwd(), "app/listings/[id]/page.tsx"),
+      "utf8",
+    );
+    expect(listingPage).not.toContain("listing_seller_contacts");
   });
 
   it("resolves seller email only via server-side auth admin lookup", async () => {
@@ -252,8 +310,11 @@ describe("enquiry seller email delivery", () => {
     expect(context).toEqual({
       enquiryId: ENQUIRY_ID,
       sellerId: SELLER_ID,
+      buyerId: BUYER_ID,
+      businessId: BUSINESS_ID,
       listingTitle: "Corner Cafe",
       buyerName: "Priya Sharma",
+      buyerPhone: "+919811122233",
       message: "I am interested in this listing.",
       notificationId: NOTIFICATION_ID,
     });
