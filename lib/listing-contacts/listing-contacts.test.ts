@@ -121,6 +121,26 @@ describe("private contact isolation from public surfaces", () => {
     expect(listingPage).not.toContain("listing_seller_contacts");
     expect(listingPage).not.toContain("mobile_e164");
     expect(listingPage).not.toContain("fetchListingContact");
+    expect(listingPage).not.toContain("owner_consent_at");
+  });
+
+  it("keeps private contact details out of public API, listing cards, and structured data", () => {
+    const publicFiles = [
+      "app/listings/[id]/page.tsx",
+      "app/listings/page.tsx",
+      "app/sitemap.ts",
+      "components/home/ListingCard.tsx",
+      "lib/repositories/businesses.mapper.ts",
+      "lib/repositories/businesses.types.ts",
+    ];
+
+    for (const file of publicFiles) {
+      const source = readFileSync(resolve(process.cwd(), file), "utf8");
+      expect(source).not.toContain("listing_seller_contacts");
+      expect(source).not.toContain("mobile_e164");
+      expect(source).not.toContain("owner_consent_at");
+      expect(source).not.toContain("fetchListingContact");
+    }
   });
 
   it("stores contacts in a dedicated table with admin/owner RLS in migration", () => {
@@ -161,5 +181,15 @@ describe("private contact isolation from public surfaces", () => {
       "utf8",
     );
     expect(revision).toContain("cloneListingContact");
+  });
+
+  it("adds owner consent columns in migration 022", () => {
+    const migration = readFileSync(
+      resolve(process.cwd(), "supabase/migrations/022_listing_owner_consent.sql"),
+      "utf8",
+    );
+    expect(migration).toContain("owner_consent_at");
+    expect(migration).toContain("owner_consent_by");
+    expect(migration).toContain("approve_listing_edit_revision");
   });
 });

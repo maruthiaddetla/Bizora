@@ -58,7 +58,7 @@ export async function fetchListingContactForOwner(
   const { data, error } = await supabase
     .from("listing_seller_contacts")
     .select(
-      "business_id, contact_name, mobile_e164, email, contact_type, sharing_authorised, created_at, updated_at",
+      "business_id, contact_name, mobile_e164, email, contact_type, sharing_authorised, owner_consent_at, owner_consent_by, created_at, updated_at",
     )
     .eq("business_id", businessId)
     .maybeSingle();
@@ -147,6 +147,28 @@ export async function upsertListingContact(
     return { ok: false, message: "We couldn't save contact details right now." };
   }
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { data: existing } = await supabase
+    .from("listing_seller_contacts")
+    .select("sharing_authorised, owner_consent_at, owner_consent_by")
+    .eq("business_id", businessId)
+    .maybeSingle();
+
+  let ownerConsentAt: string | null = null;
+  let ownerConsentBy: string | null = null;
+  if (fields.sharingAuthorised) {
+    if (existing?.sharing_authorised && existing.owner_consent_at) {
+      ownerConsentAt = existing.owner_consent_at;
+      ownerConsentBy = existing.owner_consent_by;
+    } else {
+      ownerConsentAt = new Date().toISOString();
+      ownerConsentBy = user?.id ?? null;
+    }
+  }
+
   const payload = {
     business_id: businessId,
     contact_name: fields.contactName,
@@ -154,6 +176,8 @@ export async function upsertListingContact(
     email: fields.email,
     contact_type: fields.contactType,
     sharing_authorised: fields.sharingAuthorised,
+    owner_consent_at: ownerConsentAt,
+    owner_consent_by: ownerConsentBy,
     updated_at: new Date().toISOString(),
   };
 
@@ -194,7 +218,7 @@ export async function cloneListingContact(
   const { data: source, error } = await supabase
     .from("listing_seller_contacts")
     .select(
-      "contact_name, mobile_e164, email, contact_type, sharing_authorised",
+      "contact_name, mobile_e164, email, contact_type, sharing_authorised, owner_consent_at, owner_consent_by",
     )
     .eq("business_id", sourceBusinessId)
     .maybeSingle();
@@ -220,6 +244,8 @@ export async function cloneListingContact(
         email: source.email,
         contact_type: source.contact_type,
         sharing_authorised: source.sharing_authorised,
+        owner_consent_at: source.owner_consent_at,
+        owner_consent_by: source.owner_consent_by,
         updated_at: new Date().toISOString(),
       },
       { onConflict: "business_id" },

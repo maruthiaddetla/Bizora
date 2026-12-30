@@ -38,6 +38,7 @@ export function resetResendClientForTests(): void {
 
 export type SendTransactionalEmailInput = {
   to: string;
+  cc?: string | null;
   subject: string;
   html: string;
   text: string;
@@ -55,9 +56,11 @@ export async function sendTransactionalEmail(
     return { ok: false, errorCode: "email_not_configured" };
   }
 
+  const cc = input.cc?.trim();
   const { data, error } = await client.emails.send({
     from: getEmailFromAddress(),
     to: input.to,
+    ...(cc ? { cc } : {}),
     subject: input.subject,
     html: input.html,
     text: input.text,

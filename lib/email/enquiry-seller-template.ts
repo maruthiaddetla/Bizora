@@ -1,8 +1,11 @@
 export type EnquirySellerEmailContent = {
   listingTitle: string;
   buyerName: string;
+  buyerPhone: string | null;
+  buyerEmail: string | null;
   message: string;
-  enquiryUrl: string;
+  listingUrl: string;
+  enquiryUrl?: string | null;
 };
 
 const MESSAGE_PREVIEW_MAX = 500;
@@ -20,33 +23,66 @@ export function buildEnquirySellerEmail(
 ): { subject: string; html: string; text: string } {
   const listingTitle = content.listingTitle.trim() || "your listing";
   const buyerName = content.buyerName.trim() || "A buyer";
+  const buyerPhone = content.buyerPhone?.trim() || null;
+  const buyerEmail = content.buyerEmail?.trim() || null;
   const message = truncateEnquiryMessage(content.message);
   const subject = "New enquiry for your Bizora listing";
 
-  const text = [
-    "Someone has contacted you about:",
+  const textLines = [
+    "This enquiry came via Bizora.",
     "",
+    "Listing:",
     listingTitle,
     "",
     "Buyer:",
     buyerName,
+  ];
+  if (buyerPhone) {
+    textLines.push(`Phone: ${buyerPhone}`);
+  }
+  if (buyerEmail) {
+    textLines.push(`Email: ${buyerEmail}`);
+  }
+  textLines.push(
     "",
     "Message:",
     message,
     "",
-    "View enquiry:",
-    content.enquiryUrl,
-  ].join("\n");
+    "View listing:",
+    content.listingUrl,
+    "",
+    "You can reply to the buyer directly.",
+  );
+  if (content.enquiryUrl) {
+    textLines.push("", "View enquiry in Bizora:", content.enquiryUrl);
+  }
 
-  const html = `
-    <p>Someone has contacted you about:</p>
-    <p><strong>${escapeHtml(listingTitle)}</strong></p>
-    <p><strong>Buyer:</strong><br />${escapeHtml(buyerName)}</p>
-    <p><strong>Message:</strong><br />${escapeHtml(message).replace(/\n/g, "<br />")}</p>
-    <p><a href="${escapeHtml(content.enquiryUrl)}">View enquiry</a></p>
-  `.trim();
+  const htmlParts = [
+    "<p>This enquiry came via Bizora.</p>",
+    `<p><strong>Listing:</strong><br />${escapeHtml(listingTitle)}</p>`,
+    `<p><strong>Buyer:</strong><br />${escapeHtml(buyerName)}`,
+  ];
+  if (buyerPhone) {
+    htmlParts.push(`<br />Phone: ${escapeHtml(buyerPhone)}`);
+  }
+  if (buyerEmail) {
+    htmlParts.push(`<br />Email: ${escapeHtml(buyerEmail)}`);
+  }
+  htmlParts.push("</p>");
+  htmlParts.push(
+    `<p><strong>Message:</strong><br />${escapeHtml(message).replace(/\n/g, "<br />")}</p>`,
+  );
+  htmlParts.push(
+    `<p><a href="${escapeHtml(content.listingUrl)}">View listing</a></p>`,
+  );
+  htmlParts.push("<p>You can reply to the buyer directly.</p>");
+  if (content.enquiryUrl) {
+    htmlParts.push(
+      `<p><a href="${escapeHtml(content.enquiryUrl)}">View enquiry in Bizora</a></p>`,
+    );
+  }
 
-  return { subject, html, text };
+  return { subject, html: htmlParts.join("\n").trim(), text: textLines.join("\n") };
 }
 
 function escapeHtml(value: string): string {
@@ -64,4 +100,12 @@ export function buildEnquiryDashboardUrl(
 ): string {
   const base = siteUrl.replace(/\/$/, "");
   return `${base}/dashboard/enquiries/${enquiryId}`;
+}
+
+export function buildPublicListingUrl(
+  siteUrl: string,
+  listingId: string,
+): string {
+  const base = siteUrl.replace(/\/$/, "");
+  return `${base}/listings/${listingId}`;
 }

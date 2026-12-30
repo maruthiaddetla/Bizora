@@ -10,6 +10,10 @@ import {
   saveAdminEnquiryNotes,
   updateAdminEnquiryStatus,
 } from "@/lib/admin/enquiry-actions";
+import {
+  buildEnquiryWhatsAppForwardText,
+  buildWhatsAppForwardUrl,
+} from "@/lib/listing-contacts/whatsapp";
 import type { EnquiryStatus } from "@/lib/supabase/database.types";
 
 const STATUS_OPTIONS: { value: EnquiryStatus; label: string }[] = [
@@ -48,6 +52,17 @@ export function AdminEnquiryWorkspace({ enquiry }: AdminEnquiryWorkspaceProps) {
     enquiry.sellerContact.exists &&
     Boolean(enquiry.sellerContact.mobileDisplay) &&
     enquiry.sellerContact.sharingAuthorised;
+
+  const whatsappUrl = buildWhatsAppForwardUrl(
+    enquiry.sellerContact.mobileE164,
+    buildEnquiryWhatsAppForwardText({
+      listingTitle: enquiry.businessTitle,
+      buyerName: enquiry.buyerName,
+      buyerPhone: enquiry.buyerPhone,
+      buyerEmail: enquiry.buyerEmail,
+      message: enquiry.message,
+    }),
+  );
 
   function run(action: () => Promise<{ ok: boolean; message: string }>) {
     setMessage(null);
@@ -153,6 +168,18 @@ export function AdminEnquiryWorkspace({ enquiry }: AdminEnquiryWorkspaceProps) {
               <dd className="mt-1 text-sm font-medium text-foreground">
                 {enquiry.sellerContact.mobileDisplay || "—"}
               </dd>
+              {whatsappUrl && (
+                <dd className="mt-2">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex text-sm font-medium text-primary hover:text-primary-hover"
+                  >
+                    Forward on WhatsApp
+                  </a>
+                </dd>
+              )}
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase text-muted">
