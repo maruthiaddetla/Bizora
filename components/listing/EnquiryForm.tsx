@@ -243,7 +243,7 @@ export function StickyEnquiryCard({
     >
       {price && (
         <div className="border-b border-border pb-5">
-          <p className="text-2xl font-bold text-accent">{price}</p>
+          <p className="text-2xl font-bold text-cta">{price}</p>
           <p className="mt-1 text-sm text-muted">{priceLabel}</p>
         </div>
       )}

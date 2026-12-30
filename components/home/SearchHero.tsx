@@ -112,27 +112,30 @@ export function SearchHero({
   }
 
   return (
-    <section className="relative isolate z-30 bg-surface">
+    <section className="relative isolate z-30 bg-gradient-to-br from-hero-from to-hero-to">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <Image
           src="/images/hero-hyderabad.jpg"
           alt=""
           fill
           priority
-          className="object-cover object-[center_35%] opacity-40"
+          className="object-cover object-[center_35%] opacity-20"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-white/82" />
+        <div className="absolute inset-0 bg-navy/85" />
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary-bright/25" />
+        <div className="absolute -bottom-32 -left-16 h-64 w-64 rounded-full bg-primary/20" />
+        <div className="absolute -bottom-20 right-10 h-40 w-40 rounded-full bg-cta/15" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-[2rem] font-bold leading-tight tracking-tight text-navy sm:text-[2.75rem] sm:leading-[1.15] lg:text-[3.25rem]">
+          <h1 className="text-[2rem] font-bold leading-tight tracking-tight text-white sm:text-[2.75rem] sm:leading-[1.15] lg:text-[3.25rem]">
             Buy a Business.
             <br />
-            <span className="text-primary">Find the Right Space.</span>
+            <span className="text-primary-bright">Find the Right Space.</span>
           </h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-muted sm:text-base">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-on-navy-muted sm:text-base">
             Discover businesses for sale and commercial spaces across India.
           </p>
         </div>
@@ -217,7 +220,7 @@ export function SearchHero({
 
             <button
               type="submit"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-cta px-4 text-sm font-semibold text-white transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 sm:col-span-2 lg:col-span-1 lg:min-w-[108px]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-cta px-4 text-sm font-semibold text-navy transition-colors hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 sm:col-span-2 lg:col-span-1 lg:min-w-[108px]"
             >
               <Search className="h-4 w-4" aria-hidden />
               Search
